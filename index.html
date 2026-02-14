@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Valentine Quiz 💖</title>
+    <style>
+        /* body {
+            text-align:center;
+            font-family:Arial;
+            background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+            margin:0;
+            padding-top:100px;
+            overflow:hidden;
+        } */
+        body {
+            margin:0;
+            height:100vh;
+            text-align:center;
+            font-family:Arial;
+            background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+            background-attachment: fixed;
+            color:white;
+            overflow:hidden;
+        }
+
+        h1 {
+            font-size:3em;
+        }
+
+        p {
+            font-size:1.3em;
+        }
+
+        button {
+            padding:15px 30px;
+            margin:15px;
+            font-size:20px;
+            border:none;
+            border-radius:15px;
+            cursor:pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.1) rotate(-2deg);
+        }
+
+        button {
+            padding:15px 30px;
+            margin:15px;
+            font-size:20px;
+            border:none;
+            border-radius:20px;
+            cursor:pointer;
+            background: rgba(255,255,255,0.8);
+            color:#ff4f81;
+            font-weight:bold;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+            color:white;
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(255,255,255,0.9);
+        }
+
+
+
+        /* Floating hearts */
+        .heart {
+            position:absolute;
+            bottom:-30px;
+            font-size:25px;
+            animation: float 8s linear infinite;
+            opacity:0.8;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(0);
+                opacity:1;
+            }
+            to {
+                transform: translateY(-110vh);
+                opacity:0;
+            }
+        }
+
+        /* Shake animation */
+        .shake {
+            animation: shake 0.3s;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Question 1 💕</h1>
+<p>Where was our first date?</p>
+
+<button class="correct" onclick="wrong()">洪记云吞面</button>
+<button class="wrong" onclick="wrong()">景记云吞面</button>
+<button class="wrong" onclick="correct()">飞天云吞面</button>
+
+<script>
+function correct() {
+    localStorage.setItem("q1","true");
+    window.location.href = "q2.html";
+}
+
+function wrong() {
+    document.body.classList.add("shake");
+    setTimeout(() => document.body.classList.remove("shake"), 300);
+    alert("Nope 😜 Think again~");
+}
+
+// Create floating hearts
+for(let i=0; i<15; i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (5 + Math.random()*5) + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
